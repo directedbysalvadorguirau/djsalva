@@ -1,4 +1,4 @@
-const CACHE_NAME = "djsalva-pwa-v26";
+const CACHE_NAME = "djsalva-pwa-v27";
 const ASSETS = [
   "/",
   "/index.html",
@@ -80,6 +80,11 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
 
   if (req.method !== "GET") return;
+
+  const pathname = new URL(req.url).pathname;
+
+if (pathname === "/sitemap.xml" ||
+    pathname === "/robots.txt") return;
 
   // Let the browser handle media byte ranges; never return cached HTML for them.
   if (req.destination === "audio" || req.destination === "video" ||
